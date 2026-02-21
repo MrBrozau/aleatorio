@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piadas Inuteis Do MrBrozau</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🤡 Piadas Inuteis Do MrBrozau 🤡</h1>
+        
+        <div class="joke-card">
+            <p id="joke-text"></p>
+            <span class="cursor">|</span>
+        </div>
+
+        <button onclick="novaPiada()" id="btn-next">PRÓXIMA PÉROLA ➡️</button>
+    </div>
+
+    <script>
+        const piadas = [
+            "Por que a plantinha não foi atendida no hospital? \n Porque só tinha médico de plantão!",
+            "O que o pato disse para a pata? \n Vem Quá!",
+            "Por que o livro de matemática se suicidou? \n Porque tinha muitos problemas.",
+            "Como se chama um boomerang que não volta? \n Pedaço de pau.",
+            "Por que o jacaré tirou o jacarezinho da escola? \n Porque ele 'ré-prouvou'.",
+            "O que é um ponto marrom no pulmão? \n Uma 'bronquite' (brown-quite).",
+            "Por que o mouse é muito carente? \n Porque ele precisa que alguém passe a mão nele pra se mexer."
+        ];
+
+        let piadaAtual = 0;
+        let charIndex = 0;
+        const speed = 50; // Velocidade da digitação (ms)
+
+        function digitarPiada() {
+            const display = document.getElementById("joke-text");
+            const fullText = piadas[piadaAtual];
+
+            if (charIndex < fullText.length) {
+                display.innerHTML += fullText.charAt(charIndex) === '\n' ? '<br><strong>' : fullText.charAt(charIndex);
+                charIndex++;
+                setTimeout(digitarPiada, speed);
+            }
+        }
+
+        function novaPiada() {
+            document.getElementById("joke-text").innerHTML = "";
+            charIndex = 0;
+            piadaAtual = (piadaAtual + 1) % piadas.length;
+            digitarPiada();
+        }
+
+        // Inicia a primeira piada ao carregar
+        window.onload = digitarPiada;
+    </script>
+</body>
+</html>

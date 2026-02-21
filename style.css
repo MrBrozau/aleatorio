@@ -1,0 +1,92 @@
+/* Importando uma fonte bem chamativa */
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Roboto+Mono:wght@700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #0f0f0f; /* Fundo dark */
+    background-image: radial-gradient(#333 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: #fff;
+    font-family: 'Roboto Mono', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    width: 90%;
+    max-width: 1000px;
+}
+
+h1 {
+    font-family: 'Bungee', cursive;
+    font-size: 3.5rem;
+    color: #00ff88;
+    text-shadow: 5px 5px #ff0055;
+    margin-bottom: 50px;
+    animation: bounce 0.5s infinite alternate;
+}
+
+.joke-card {
+    background: #1e1e1e;
+    padding: 40px;
+    border-radius: 20px;
+    border: 5px solid #ff0055;
+    box-shadow: 10px 10px 0px #00ddeb;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+#joke-text {
+    font-size: 2.5rem;
+    line-height: 1.4;
+    color: #fff;
+}
+
+strong {
+    color: #ffff00; /* Cor da resposta da piada */
+    display: block;
+    margin-top: 20px;
+}
+
+#btn-next {
+    margin-top: 40px;
+    padding: 20px 40px;
+    font-size: 1.5rem;
+    font-family: 'Bungee', cursive;
+    background-color: #00ddeb;
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+#btn-next:hover {
+    transform: scale(1.1) rotate(-3deg);
+    background-color: #ff0055;
+    color: white;
+}
+
+/* Cursor piscando tipo terminal */
+.cursor {
+    font-size: 2.5rem;
+    color: #00ff88;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+}
